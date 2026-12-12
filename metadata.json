@@ -1,0 +1,6 @@
+{
+  "name": "Pathlight",
+  "description": "Find a path. Find a way in. A map, not a test — an InnovateHER Education & Opportunity experience connecting curiosity to STEM careers and real next steps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --pl-bg: #101827;
+  --pl-surface: #19263A;
+  --pl-card: #22324A;
+  --pl-text: #F4F5F7;
+  --pl-muted: #B6C0CD;
+  --pl-accent: #F0B968;
+  --pl-accent-soft: #7CCFD0;
+  --pl-border: #34445A;
+}
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-warm-alabaster: var(--pl-bg);
+  --color-soft-sage: var(--pl-surface);
+  --color-deep-charcoal: var(--pl-text);
+  --color-olive-gray: var(--pl-muted);
+  --color-forest-slate: var(--pl-bg);
+  --color-coral: var(--pl-accent);
+  --color-soft-gold: var(--pl-accent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--pl-bg);
+    color: var(--pl-text);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--pl-bg);
+    color: var(--pl-text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display { font-family: var(--font-serif); }
+  :focus-visible { outline: 2px solid var(--pl-accent-soft); outline-offset: 3px; }
+  input, textarea, select { color-scheme: dark; }
+  select option { background: var(--pl-surface); color: var(--pl-text); }
+  input[type="checkbox"] { accent-color: var(--pl-accent); }
+  ::selection { background: var(--pl-accent); color: var(--pl-bg); }
+}
+
+/* The opening route is the pinned scroll film and nothing follows it. */
+.page-main.page-home .page-workspace { display: none !important; }
+.page-main.page-explore .page-workspace > section:not(#explore),
+.page-main.page-careers .page-workspace > section:not(#careers),
+.page-main.page-scholarships .page-workspace > section:not(#scholarships),
+.page-main.page-opportunities .page-workspace > section:not(#opportunities),
+.page-main.page-my-path .page-workspace > section:not(#my-path) { display: none !important; }
+
+.page-workspace { background: var(--pl-bg) !important; color: var(--pl-text) !important; }
+.page-home header > div:first-child > a,
+.page-home header nav {
+  text-shadow: 0 1px 8px rgb(16 24 39 / 85%);
+}
+.page-home header > div:first-child {
+  background: rgb(16 24 39 / 34%);
+  border-color: rgb(244 245 247 / 30%);
+  box-shadow: none;
+  backdrop-filter: blur(3px);
+}
+
+button:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.journey-copy h1, .journey-copy h2, .journey-copy p {
+  text-shadow: 0 2px 10px rgb(16 24 39 / 82%), 0 1px 2px rgb(16 24 39 / 70%);
+}
+
+.journey-nav button, .journey-hint {
+  text-shadow: 0 1px 8px rgb(16 24 39 / 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
