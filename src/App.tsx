@@ -36,6 +36,7 @@ import {
 import {
   CAREERS_CATALOG,
   INTEREST_OPTIONS,
+  WOMEN_ROLE_MODELS,
   type InterestId,
 } from "./data/pathlightData";
 
@@ -1528,6 +1529,72 @@ export default function App() {
             aria-labelledby="explore-heading"
             className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24 border-b border-[#34445A]"
           >
+            {/* Girls in STEM & Women Role Model Stories Spotlight */}
+            <div className="mb-14 rounded-2xl border border-[#F0B968]/40 bg-[#19263A] p-6 sm:p-8 shadow-xl">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                  <span className="inline-block rounded-full bg-[#F0B968]/20 px-3 py-1 font-mono text-xs uppercase tracking-wider text-[#F0B968]">
+                    InnovateHER Education &amp; Opportunity Track
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl sm:text-3xl font-semibold text-[#F4F5F7]">
+                    Your future belongs in STEM.
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#B6C0CD] max-w-3xl">
+                    Pathlight helps girls explore STEM careers, discover women’s stories and girls-focused opportunities, and choose a practical next step. Designed as a map, not a test — open and accessible to all curious learners without gender restriction.
+                  </p>
+                </div>
+              </div>
+
+              {/* Verified Women in STEM Role Models Gallery */}
+              <div className="mt-8">
+                <h4 className="text-sm font-semibold uppercase tracking-wider text-[#7CCFD0]">
+                  Verified Women in STEM Role Models &amp; Stories
+                </h4>
+                <p className="mt-1 text-xs text-[#B6C0CD]">
+                  Explore trailblazing scientists and engineers whose work shaped modern STEM, cited with official sources and connected to careers and programmes below.
+                </p>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {WOMEN_ROLE_MODELS.map((model) => (
+                    <div key={model.id} className="rounded-xl border border-[#34445A] bg-[#22324A] p-5 flex flex-col justify-between">
+                      <div>
+                        <span className="font-mono text-xs text-[#F0B968]">{model.title}</span>
+                        <h5 className="mt-1 text-base font-semibold text-[#F4F5F7]">{model.name}</h5>
+                        <p className="mt-2 text-xs leading-relaxed text-[#B6C0CD]">{model.contribution}</p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-[#34445A]/60 flex flex-col gap-2">
+                        <a
+                          href={model.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs text-[#7CCFD0] hover:underline"
+                        >
+                          <span>Source: {model.sourceLabel}</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => scrollToSection("careers")}
+                            className="rounded bg-[#19263A] px-2.5 py-1 text-xs font-medium text-[#F4F5F7] hover:bg-[#34445A] transition-colors"
+                          >
+                            View Careers
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => scrollToSection("opportunities")}
+                            className="rounded bg-[#19263A] px-2.5 py-1 text-xs font-medium text-[#F0B968] hover:bg-[#34445A] transition-colors"
+                          >
+                            Explore Programmes
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium tracking-wide text-[#B6C0CD]">
                 01 · Explore Your Curiosity

@@ -1,6 +1,6 @@
 {
   "name": "Pathlight",
-  "description": "Find a path. Find a way in. A map, not a test — an InnovateHER Education & Opportunity experience connecting curiosity to STEM careers and real next steps.",
+  "description": "Pathlight helps girls explore STEM careers, discover women’s stories and girls-focused opportunities, and choose a practical next step. An InnovateHER Education & Opportunity experience.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

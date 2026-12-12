@@ -17,7 +17,12 @@ interface PathlightScrollStoryProps {
 }
 
 const STORY_BEATS = [
-  { title: "Find a path. Find a way in.", text: "A map, not a test. Start with what makes you curious.", link: "Explore your interests", section: "explore" },
+  {
+    title: "Your future belongs in STEM.",
+    text: "Pathlight helps girls explore STEM careers, discover women’s stories and girls-focused opportunities, and choose a practical next step.",
+    link: "Explore STEM pathways for girls",
+    section: "explore",
+  },
   { title: "Your interests make a map.", text: "Skills, strengths, and experiences can point toward more than one kind of work.", link: "Meet the careers", section: "careers" },
   { title: "More than one future fits.", text: "Explore verified funding and real programmes at their official sources.", link: "Find scholarships", section: "scholarships" },
   { title: "Save a path. Take one next step.", text: "Keep useful paths and opportunities together in your own private map.", link: "Open My Path", section: "my-path" },
@@ -347,7 +352,7 @@ export default function PathlightScrollStory({
           ) : (
             <div className="max-w-3xl py-12 text-[#F4F5F7]">
               <p className="font-mono text-xs uppercase tracking-[0.22em]">Pathlight · Education &amp; Opportunity</p>
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-6xl">Find a path. Find a way in.</h1>
+              <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-6xl">Your future belongs in STEM.</h1>
               <p className="mt-4 max-w-xl text-lg">Scroll animation is paused because reduced motion is enabled. Use the chapter links above to explore at your own pace.</p>
             </div>
           )}

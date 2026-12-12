@@ -372,6 +372,70 @@ export const OPPORTUNITIES_CATALOG: OpportunityEntry[] = [
   },
 ];
 
+export interface WomenRoleModel {
+  id: string;
+  name: string;
+  title: string;
+  contribution: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  careerIds: string[];
+  opportunityIds: string[];
+}
+
+export const WOMEN_ROLE_MODELS: WomenRoleModel[] = [
+  {
+    id: "gladys-west",
+    name: "Dr. Gladys West",
+    title: "Mathematician & Geodesist",
+    contribution: "Created precise mathematical modeling of the Earth's shape and gravitational fields that formed the foundational calculations for GPS satellite navigation.",
+    sourceLabel: "NASA / U.S. Air Force Hall of Fame",
+    sourceUrl: "https://www.nasa.gov/general/gladys-west-profile/",
+    careerIds: ["statistician", "data-scientist", "operations-research-analyst"],
+    opportunityIds: ["kaggle-competitions", "nyas-junior-academy"],
+  },
+  {
+    id: "katie-bouman",
+    name: "Dr. Katie Bouman",
+    title: "Computer Scientist & Imaging Expert",
+    contribution: "Led the development of the algorithmic imaging framework that captured the first-ever photograph of a supermassive black hole with the Event Horizon Telescope.",
+    sourceLabel: "MIT News / Event Horizon Telescope",
+    sourceUrl: "https://news.mit.edu/2019/katie-bouman-black-hole-image-0411",
+    careerIds: ["computational-astrophysicist", "astronomical-data-scientist", "ai-research-scientist"],
+    opportunityIds: ["nasa-space-apps", "breakthrough-junior-challenge"],
+  },
+  {
+    id: "fei-fei-li",
+    name: "Dr. Fei-Fei Li",
+    title: "Computer Scientist & AI Pioneer",
+    contribution: "Co-creator of ImageNet and pioneer in human-centered artificial intelligence; co-founder of AI4ALL to expand STEM and AI educational access for diverse youth.",
+    sourceLabel: "Stanford University HAI",
+    sourceUrl: "https://ai.stanford.edu/",
+    careerIds: ["machine-learning-engineer", "ai-research-scientist", "web-developer"],
+    opportunityIds: ["girls-who-code", "mlh-hackathons"],
+  },
+  {
+    id: "mae-jemison",
+    name: "Dr. Mae Jemison",
+    title: "Engineer, Physician & NASA Astronaut",
+    contribution: "First African American woman in space, engineer, and physician who leads international initiatives connecting science education with sustainable futures.",
+    sourceLabel: "NASA Official Biography",
+    sourceUrl: "https://www.nasa.gov/history/dr-mae-c-jemison/",
+    careerIds: ["aerospace-engineer", "biomedical-engineer", "environmental-scientist"],
+    opportunityIds: ["conrad-challenge", "yale-yygs"],
+  },
+  {
+    id: "jane-goodall",
+    name: "Dr. Jane Goodall",
+    title: "Primatologist & Conservation Scientist",
+    contribution: "Pioneering long-term chimpanzee and ecological research that transformed our understanding of habitat protection, animal cognition, and conservation technology.",
+    sourceLabel: "Jane Goodall Institute",
+    sourceUrl: "https://www.janegoodall.org/",
+    careerIds: ["conservation-technologist", "environmental-scientist"],
+    opportunityIds: ["nyas-junior-academy", "girl-up-leadership"],
+  },
+];
+
 export function rankCareersByInterests(selected: InterestId[]): {
   careers: (CareerEntry & { matchCount: number; matchedLabels: string[] })[];
   isPersonalized: boolean;
