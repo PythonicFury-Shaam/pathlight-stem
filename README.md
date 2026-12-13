@@ -5,6 +5,11 @@
 
 Rather than simply providing information, Pathlight brings career exploration, role models and opportunity discovery together in one accessible platform.
 
+## Live Demo
+
+**Explore Pathlight:** https://pathlight-stem.ai.studio/
+
+The live version is hosted through Google AI Studio and remains accessible as long as the project stays published.
 ## Explore Pathlight
 
 Pathlight helps students turn their interests into opportunities for further exploration.
