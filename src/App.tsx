@@ -425,6 +425,17 @@ export default function App() {
   const [scholarshipsFeed, setScholarshipsFeed] = useState<ScholarshipsFeedData | null>(null);
   const [scholarshipsLoading, setScholarshipsLoading] = useState(false);
   const [featuredLinkStatuses, setFeaturedLinkStatuses] = useState<Record<string, LinkVerificationResult>>({});
+  const [onboardingBannerVisible, setOnboardingBannerVisible] = useState(true);
+
+  const isProfileCompleted = useMemo(() => {
+    return (
+      state.selectedInterests.length > 0 ||
+      state.profile.interests.trim().length > 0 ||
+      state.profile.skills.trim().length > 0 ||
+      state.profile.strengths.trim().length > 0 ||
+      state.profile.achievements.trim().length > 0
+    );
+  }, [state.selectedInterests, state.profile]);
 
   // Opportunity discovery filter state
   const [oppSearch, setOppSearch] = useState("");
@@ -1716,10 +1727,13 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={handleSubmitExploreToCareers}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F0B968] px-5 py-3 text-sm font-semibold text-[#101827] hover:bg-[#D9A04E] transition-colors whitespace-nowrap shrink-0"
+                onClick={() => {
+                  handleSubmitExploreToCareers();
+                  scrollToSection("careers");
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5A84F] px-6 py-3.5 text-sm font-semibold text-[#1D1A16] hover:bg-[#D99B3D] transition-colors whitespace-nowrap shrink-0 shadow-md"
               >
-                <span>Submit &amp; View Career Matches</span>
+                <span>Show Me My Careers</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -2027,6 +2041,17 @@ export default function App() {
                 </button>
               </div>
             )}
+
+            <div className="mt-12 flex justify-center">
+              <button
+                type="button"
+                onClick={() => scrollToSection("scholarships")}
+                className="inline-flex items-center gap-2 rounded-full bg-[#E5A84F] px-8 py-3.5 text-sm font-semibold text-[#1D1A16] hover:bg-[#D99B3D] shadow-md transition"
+              >
+                <span>Continue to Scholarships</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </section>
 
           <section
@@ -2472,6 +2497,17 @@ export default function App() {
                   </div>
                 )}
               </div>
+            </div>
+
+            <div className="mt-12 flex justify-center pb-8">
+              <button
+                type="button"
+                onClick={() => scrollToSection("opportunities")}
+                className="inline-flex items-center gap-2 rounded-full bg-[#E5A84F] px-8 py-3.5 text-sm font-semibold text-[#1D1A16] hover:bg-[#D99B3D] shadow-md transition"
+              >
+                <span>Explore Opportunities</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </section>
 
@@ -3028,6 +3064,17 @@ export default function App() {
                 </button>
               </div>
             )}
+
+            <div className="mt-12 flex justify-center">
+              <button
+                type="button"
+                onClick={() => scrollToSection("my-path")}
+                className="inline-flex items-center gap-2 rounded-full bg-[#E5A84F] px-8 py-3.5 text-sm font-semibold text-[#1D1A16] hover:bg-[#D99B3D] shadow-md transition"
+              >
+                <span>Build My Path</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </section>
 
           {/* My Path Section */}

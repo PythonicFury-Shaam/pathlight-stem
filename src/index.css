@@ -61,6 +61,7 @@
 .page-main.page-my-path .page-workspace > section:not(#my-path) { display: none !important; }
 
 .page-workspace { background: var(--pl-bg) !important; color: var(--pl-text) !important; }
+
 .page-home header > div:first-child > a,
 .page-home header nav {
   text-shadow: 0 1px 8px rgb(16 24 39 / 85%);
